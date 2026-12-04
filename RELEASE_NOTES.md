@@ -1,3 +1,9 @@
+# Kinetik Stats v6.1.0
+
+The main release is named `KinetikStats.exe`, with matching settings, theme, profile, media bridge and updater identities. The desktop widget gains Compact Stack, Mini Dashboard and Two-column Monitor layouts, Auto columns, an independent text size, large condensed readings and a Now playing row with large artwork and wrapped titles.
+
+Download `KinetikStats.zip` and run `KinetikStats.exe`. Requires the .NET 10 Desktop Runtime (x64).
+
 # Kinetik Stats v6.0.0
 
 Kinetik Stats 6.0 brings a new look to the whole app, a dashboard that fits your window, and a lot more control over the widget and the overlay.

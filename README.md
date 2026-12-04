@@ -17,9 +17,21 @@ Every stat can be switched on or off, reordered, restyled and grouped with divid
 
 > **About this project:** I originally made this for my own personal use and decided to share it in case anyone else finds it useful. If you run into a bug or have an idea for a feature, please [open an issue](../../issues). I'll do my best to look into it and implement what I can.
 
-![Kinetik Stats on the taskbar, one-line layout with dividers](screenshots/v6.0/bar.png)
+![Kinetik Stats on the taskbar, one-line layout with dividers](screenshots/v6.1/bar.png)
 
-**Latest version: v6.0.0.** [Download it from Releases](../../releases/latest).
+**Latest version: v6.1.0.** [Download it from Releases](../../releases/latest).
+
+### New in 6.1
+
+Kinetik Stats 6.1 is the main application again: the executable is `KinetikStats.exe`, with the main settings, themes, profiles, media bridge and update packages. The big change since 6.0 is the **desktop widget**, now built from the dashboard's look:
+
+- **Three new layouts:** Compact Stack, Mini Dashboard and Two-column Monitor, with condensed headings, big CPU and GPU usage blocks, outlined modules and segmented meters. Original dashboard, Swiss grid and Classic are still there, and your saved look is untouched until you pick one. Choose under **Settings → Widget → Look → Layout**, or right-click the widget.
+- **Auto columns:** the widget adds columns as it reaches a height target (fit the screen, or your own) and keeps itself on the monitor.
+- **Text size:** a separate 75–160% control for labels, values and headings, independent of Widget scale.
+- **Big readings:** memory, network, storage, uptime, FPS and more use large condensed numbers, with units and totals kept small.
+- **Now playing:** 64 px artwork, a bold title that wraps in full, and the artist underneath.
+- **Borders and separators:** switch module outlines and your own dividers on or off; hidden separators keep their place.
+- **Dashboard:** uses the same hardware icons, in each stat's colour, as the widget and taskbar.
 
 ### New in 6.0
 
@@ -30,10 +42,10 @@ Every stat can be switched on or off, reordered, restyled and grouped with divid
 - **Overlay:** pick the text colour (match theme, white with a drop shadow, or your own) and an optional dark outline, so it never blends into the game.
 - **Tray:** the animated fan is back as a tray icon style.
 
-Version 6.0 keeps its own settings, separate from Kinetik 5 (`HKCU\Software\KinetikStatsBeta`, and `Documents\Kinetik Stats Beta` for data). Nothing is migrated from 5.x; use **Profiles → Restore** with a `.kinetik` export to bring a setup across.
+Version 6.1 uses the main `KinetikStats.exe` identity, `HKCU\Software\KinetikStats` settings and `Documents\Kinetik Stats` data folder.
 
-![The control centre in the Signal dark theme](screenshots/v6.0/settings-Signal-dark-Overview.png)
-![The dashboard in the Signal dark theme](screenshots/v6.0/dashboard-data-Signal-dark.png)
+![The control centre in the Signal dark theme](screenshots/v6.1/settings-Signal-dark-Overview.png)
+![The dashboard in the Signal dark theme](screenshots/v6.1/dashboard.png)
 
 ## Contents
 
@@ -101,13 +113,14 @@ And with text labels instead of icons and dot-style dividers:
 
 ## Desktop widget
 
-<img src="screenshots/v6.0/widget.png" alt="The desktop widget" align="right" width="300">
+<img src="screenshots/v6.1/widget.png" alt="The desktop widget" align="right" width="300">
 
 Alongside the taskbar bar, Kinetik Stats can show a floating panel on your desktop, similar to LibreHardwareMonitor's gadget but more polished. Turn it on from the bar's right-click menu (**Desktop widget**) or in **Settings → Widget**.
 
 - **Grouped and labelled:** stats sit under headings (Processor, Graphics, Memory, Network, Storage, System, Battery), with your CPU and GPU model names next to them
 - **Bars and graphs:** each stat can have a coloured usage bar and a scrolling history graph. CPU cores get a per-thread bar chart.
-- **Four styles:** Bars, Graphs, Bars and graphs, or Minimal
+- **Six layouts:** Compact Stack, Mini Dashboard, Two-column Monitor, Original dashboard, Swiss grid or Classic, each with Bars, Graphs, Bars and graphs or Minimal
+- **Columns and text size:** one, two or automatic columns that follow a height target, and a 75–160% text size independent of Widget scale
 - **Your look:** dark, light or match-Windows theme, any background colour and opacity, size, width, corner roundness, shadow and an optional title
 - **Placement:** on the desktop behind your windows, as a normal window, or always on top
 - **Moving it:** drag it anywhere. It snaps to screen edges and remembers its position. Lock it in place, or make it click-through so clicks pass to whatever is underneath.
@@ -119,9 +132,13 @@ The widget costs nothing while it's switched off. Stats are only measured when t
 
 <br clear="right">
 
+The layouts, side by side: Mini Dashboard and Two-column Monitor, and Now playing.
+
+<p><img src="screenshots/v6.1/widget-mini-dashboard.png" alt="Mini Dashboard layout" height="420"> <img src="screenshots/v6.1/widget-two-columns.png" alt="Two-column Monitor layout" height="420"> <img src="screenshots/v6.1/widget-now-playing.png" alt="Now playing in the widget" height="200"></p>
+
 Everything about the widget is set on the **Widget** page in Settings:
 
-![The Widget page in Settings](screenshots/v6.0/settings-Signal-dark-Widget.png)
+![The Widget page in Settings](screenshots/v6.1/settings-Signal-dark-Widget.png)
 
 ### Quality of life
 
@@ -149,7 +166,7 @@ Everything about the widget is set on the **Widget** page in Settings:
 
 A slim strip that stays on top of your game so you can watch your stats while you play.
 
-![The game overlay with text labels](screenshots/v6.0/overlay.png)
+![The game overlay with text labels](screenshots/v6.1/overlay.png)
 
 The same overlay with icons instead of text labels:
 
@@ -170,7 +187,7 @@ Turn it on from the bar's right-click menu (**Game overlay**), in **Settings →
 
 Everything about the overlay is set on the **Overlay** page in Settings:
 
-![The Overlay page in Settings](screenshots/v6.0/settings-Signal-dark-Overlay.png)
+![The Overlay page in Settings](screenshots/v6.1/settings-Signal-dark-Overlay.png)
 
 ## Dashboard
 
@@ -215,7 +232,7 @@ Two pages in Settings that help answer "what changed?" and "why did that crash?"
 
 The theme is shared by every Kinetik app (the Hub, Calendar, Clock, Dock, Feeds, Focus, Notes and Weather), so picking it once changes them all. Each app's right-click menu also has **App theme**.
 
-![The Theme page in Settings](screenshots/v6.0/settings-Signal-dark-Theme.png) Widgets keep their own themes, which now include **OLED black** and **Mocha**, plus **Match app theme**, which follows the app theme and accent colour.
+![The Theme page in Settings](screenshots/v6.1/settings-Signal-dark-Theme.png) Widgets keep their own themes, which now include **OLED black** and **Mocha**, plus **Match app theme**, which follows the app theme and accent colour.
 
 ## Notifications
 
@@ -228,13 +245,13 @@ Kinetik Stats can tell you when something needs attention, using Windows' own no
 
 ## Download and use
 
-1. Download `KinetikStatsBeta.zip` from the [Releases](../../releases/latest) page and extract it to a folder of your choice. It contains `KinetikStatsBeta.exe`. Kinetik Stats needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) from Microsoft; Windows offers to get it the first time if it's missing.
-2. Run `KinetikStatsBeta.exe`. The bar appears on your taskbar next to the tray icons.
+1. Download `KinetikStats.zip` from the [Releases](../../releases/latest) page and extract it to a folder of your choice. It contains `KinetikStats.exe`. Kinetik Stats needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) from Microsoft; Windows offers to get it the first time if it's missing.
+2. Run `KinetikStats.exe`. The bar appears on your taskbar next to the tray icons.
 3. **Right-click** the bar and choose **Settings…** to customise it, or **Arrange stats…** to go straight to the order and icons.
 
-It's portable, with no installer: one exe, with the LibreHardwareMonitor library that reads CPU temperature and AMD / Intel GPUs built in. (If you turn on Run at startup as administrator, Kinetik Stats copies itself to `C:\Program Files\KinetikStatsBeta`, so the elevated startup task runs a copy only admins can change.) Settings are saved in the registry at `HKCU\Software\KinetikStatsBeta`.
+It's portable, with no installer: one exe, with the LibreHardwareMonitor library that reads CPU temperature and AMD / Intel GPUs built in. (If you turn on Run at startup as administrator, Kinetik Stats copies itself to `C:\Program Files\KinetikStats`, so the elevated startup task runs a copy only admins can change.) Settings are saved in the registry at `HKCU\Software\KinetikStats`.
 
-**Updating:** from v3.0.0 on, use **Settings → About → Check for updates**, which installs the new version for you. Or right-click the bar, choose **Exit**, extract the new zip over your old folder (replacing `KinetikStatsBeta.exe`) and run it again. Your 6.0 settings carry over. Settings from Kinetik 5 do not: they stay where they are, and **Profiles → Restore** imports a `.kinetik` export. The `lib` folder earlier versions needed can be deleted.
+**Updating:** from v3.0.0 on, use **Settings → About → Check for updates**, which installs the new version for you. Or right-click the bar, choose **Exit**, extract the new zip over your old folder (replacing `KinetikStats.exe`) and run it again. Your settings carry over; **Profiles → Restore** also imports a `.kinetik` export. The `lib` folder earlier versions needed can be deleted.
 
 Windows SmartScreen may warn you because the exe isn't code-signed. Click **More info → Run anyway**.
 
@@ -259,11 +276,11 @@ Windows SmartScreen may warn you because the exe isn't code-signed. Click **More
 ### Screenshots
 
 <table>
-<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Stats.png" alt="Stats page"><br><sub><b>Stats</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Arrange.png" alt="Arrange page"><br><sub><b>Arrange</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Appearance.png" alt="Appearance page"><br><sub><b>Appearance</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Colours.png" alt="Colours page"><br><sub><b>Colours</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Widget.png" alt="Widget page"><br><sub><b>Widget</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Overlay.png" alt="Overlay page"><br><sub><b>Overlay</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Dashboard.png" alt="Dashboard page"><br><sub><b>Dashboard</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-General.png" alt="General page"><br><sub><b>General</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Theme.png" alt="Theme page"><br><sub><b>Theme</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-About.png" alt="About page"><br><sub><b>About</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Stats.png" alt="Stats page"><br><sub><b>Stats</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Arrange.png" alt="Arrange page"><br><sub><b>Arrange</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Appearance.png" alt="Appearance page"><br><sub><b>Appearance</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Colours.png" alt="Colours page"><br><sub><b>Colours</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Widget.png" alt="Widget page"><br><sub><b>Widget</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Overlay.png" alt="Overlay page"><br><sub><b>Overlay</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Dashboard.png" alt="Dashboard page"><br><sub><b>Dashboard</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-General.png" alt="General page"><br><sub><b>General</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-Theme.png" alt="Theme page"><br><sub><b>Theme</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.1/settings-Signal-dark-About.png" alt="About page"><br><sub><b>About</b></sub></td></tr>
 </table>
 
 ## Tips and shortcuts
@@ -277,7 +294,7 @@ Windows SmartScreen may warn you because the exe isn't code-signed. Click **More
 - **Sliders:** click one first, then use the mouse wheel or ← / → keys for fine adjustments
 - **Text labels instead of icons:** open the icon picker and choose **Text** for a compact, icon-free look
 - **Grouping:** add dividers, then pick a divider style on the Appearance page. **Blank space** gives gaps without lines.
-- **Command line:** `KinetikStatsBeta.exe --settings Arrange` opens Settings on a specific page (Stats, Arrange, Appearance, Colours, Widget, Overlay, Dashboard, Screen time, Timeline, Crashes, Theme, General or About; put "Screen time" in quotes)
+- **Command line:** `KinetikStats.exe --settings Arrange` opens Settings on a specific page (Stats, Arrange, Appearance, Colours, Widget, Overlay, Dashboard, Screen time, Timeline, Crashes, Theme, General or About; put "Screen time" in quotes)
 
 ## CPU temperature
 
@@ -321,6 +338,12 @@ On PCs with more than one GPU (for example, a desktop card plus the processor's 
 - Ping uses ICMP, which some networks and servers block. If it always shows the warning colour, try another address such as `8.8.8.8`.
 
 ## Version history
+
+### v6.1.0
+
+- The main release: `KinetikStats.exe`, with the main settings, theme, profile, media-bridge and update-package identities.
+- Widget: Compact Stack, Mini Dashboard and Two-column Monitor layouts, Auto columns, an independent text size, large condensed readings, separate switches for module borders and separators, and a Now playing row with large artwork and wrapped titles.
+- Dashboard: hardware icons in each stat's colour, darker on light themes.
 
 ### v6.0.0
 
