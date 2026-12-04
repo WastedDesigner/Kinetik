@@ -4,7 +4,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/WastedDesigner/Kinetik?label=download)](../../releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/WastedDesigner/Kinetik/total)](../../releases)
-[![License: GPL v3](https://img.shields.io/github/license/WastedDesigner/Kinetik)](LICENSE)
+![License: freeware](https://img.shields.io/badge/license-freeware-lightgrey)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
 **Kinetik Stats** is a free, open-source system monitor for the Windows 11 and Windows 10 taskbar, with a game overlay and an FPS counter. It shows live **CPU and GPU temperature, usage, clock speed and power draw**, **RAM**, **network upload and download speed**, **ping**, **disk activity**, and **Bluetooth headphone and controller battery levels**, right next to the system tray.
@@ -514,10 +514,10 @@ Found a bug or want a feature? [Open an issue](../../issues) and include your Wi
 
 ## License
 
-Copyright © 2026 Akila Sella Hennedige.
+Copyright © 2026 Akila Sella Hennedige. All rights reserved.
 
-Released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-or-later). You're free to use, study, modify and share it, including commercially, as long as anything you distribute that's based on it is also released under the GPL with its source code available.
+**Kinetik Stats 6.0.0 and later** is free to download and use for personal and commercial purposes, with no warranty. The source code for these versions is not published. You may share the unmodified release zip, but you may not sell it, modify or repackage it, or reverse engineer it except where the law allows.
 
-Versions up to and including v1.2.1 were released under the MIT License.
+**Earlier versions (up to v5.x).** The source code of v5.x in this repository remains available under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-or-later), and the LICENSE file applies to that code only. Versions up to and including v1.2.1 were released under the MIT License. Those licences were granted for the code already published and are not withdrawn.
 
 Third-party components bundled in the release exe keep their own licenses. [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) is licensed under MPL-2.0, and HidSharp under Apache-2.0.
