@@ -3,8 +3,8 @@ cd /d "%~dp0"
 rem Builds go to C:\KinetikApps (outside OneDrive, exempt from the antivirus); earlier ones to its Old Versions.
 set DEST=C:\KinetikApps\Kinetik Stats\KinetikStats
 set OLD=C:\KinetikApps\Kinetik Stats\Old Versions
-rem Builds KinetikStats.exe (Kinetik Stats) on .NET 8: one exe, with LibreHardwareMonitor built in. Needs the .NET 8 SDK
-rem to build, and the .NET 8 Desktop Runtime to run.
+rem Builds KinetikStats.exe (Kinetik Stats) on .NET 10: one exe, with LibreHardwareMonitor built in. Needs the .NET 10 SDK
+rem to build, and the .NET 10 Desktop Runtime to run.
 rem "build.bat package" also makes KinetikStats.zip for a release, and Kinetik.zip,
 rem the same build named Kinetik.exe, which Kinetik 3.2 and earlier need to update themselves to Kinetik Stats.
 set OUT=%LOCALAPPDATA%\Kinetik\Build\publish-KinetikStats

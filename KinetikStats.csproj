@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Kinetik Stats: WinForms on .NET 8. The Windows SDK target brings the media-controls projection (Now playing). -->
+  <!-- Kinetik Stats: WinForms on .NET 10. The Windows SDK target brings the media-controls projection (Now playing). -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
@@ -29,7 +29,22 @@
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- WFO1000 asks for designer serialization attributes on public control properties; nothing here uses the designer. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <!-- The .NET 10 SDK audits transitive packages too; report vulnerable ones without failing the build. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+
+    <!-- Memory. A taskbar app has a small heap and mostly sits idle, so:
+         - no background GC thread: full collections of a heap this size take a few milliseconds anyway;
+         - ConserveMemory (below) compacts the large object heap rather than letting it grow with fragmentation;
+         - no tiered PGO: skips the instrumented code and profile data the JIT keeps for hot methods. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <TieredPGO>false</TieredPGO>
   </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="KinetikStats.cs;SuiteSupport.cs" />
     <EmbeddedResource Include="icon.ico" LogicalName="icon.ico" />

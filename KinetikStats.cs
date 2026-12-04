@@ -488,13 +488,15 @@ class HwSensors
     // An empty candidate list matches any sensor of that type.
     static double Value(LibreHardwareMonitor.Hardware.IHardware hw, LibreHardwareMonitor.Hardware.SensorType type, params string[] names)
     {
-        var sensors = hw.Sensors.Where(s => s.SensorType == type && s.Value.HasValue).ToList();
+        // Runs a dozen times a sample, so it walks the sensor array directly instead of building lists.
+        var sensors = hw.Sensors;
         foreach (var n in names)
-        {
-            var s = sensors.FirstOrDefault(x => x.Name == n);
-            if (s != null) return s.Value.Value;
-        }
-        return names.Length == 0 && sensors.Count > 0 ? sensors[0].Value.Value : double.NaN;
+            foreach (var s in sensors)
+                if (s.SensorType == type && s.Value.HasValue && s.Name == n) return s.Value.Value;
+        if (names.Length == 0)
+            foreach (var s in sensors)
+                if (s.SensorType == type && s.Value.HasValue) return s.Value.Value;
+        return double.NaN;
     }
 
     // Fills the GPU fields of the snapshot from an AMD / Intel card. Empty name = auto.
@@ -826,13 +828,32 @@ class FpsMeter
         return procs.TryGetValue(pid, out p) && now - p.Last <= 3 * f ? p : null; // events can arrive up to a second late
     }
 
+    long lastSweep;
+
+    // Forgets processes with nothing in the last 15 seconds, checked every 15 seconds rather than on every read. A process
+    // whose last Reflex frames never presented used to be kept forever, so that counts too once those frames are old.
+    void SweepDead(long now, long f)
+    {
+        if (now - lastSweep < 15 * f) return;
+        lastSweep = now;
+        List<int> dead = null;
+        foreach (var kv in procs)
+        {
+            if (now - kv.Value.Last <= 15 * f) continue;
+            bool recent = false;
+            foreach (var t in kv.Value.SimStart.Values) if (now - t <= 15 * f) { recent = true; break; }
+            if (!recent) (dead ?? (dead = new List<int>())).Add(kv.Key);
+        }
+        if (dead != null) foreach (var pid in dead) procs.Remove(pid);
+    }
+
     // Frames per second over the last second of the process's presents, or NaN when it isn't presenting.
     public double Read(int pid)
     {
         long now = Stopwatch.GetTimestamp(), f = Stopwatch.Frequency;
         lock (procs)
         {
-            foreach (var dead in procs.Where(kv => now - kv.Value.Last > 15 * f && kv.Value.SimStart.Count == 0).Select(kv => kv.Key).ToList()) procs.Remove(dead);
+            SweepDead(now, f);
             var p = Live(pid, now, f);
             if (p == null) return double.NaN;
             int src = Source(p, f);
@@ -1030,16 +1051,41 @@ class Sampler
         NetworkChange.NetworkAddressChanged += (s, e) => { nics = null; RefreshIp(); vpnAt = DateTime.MinValue; };
     }
 
-    void Init()
+    // Only when the registry didn't have it; kept apart so System.Management loads only if this actually runs.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    void CpuFromWmi()
     {
         try
         {
             using (var s = new ManagementObjectSearcher("SELECT Name, MaxClockSpeed FROM Win32_Processor"))
             using (var results = s.Get())
                 foreach (ManagementObject o in results)
-                    using (o) { maxMhz = Convert.ToDouble(o["MaxClockSpeed"]); cpuName = o["Name"].ToString().Trim(); break; }
+                    using (o)
+                    {
+                        if (maxMhz <= 0) maxMhz = Convert.ToDouble(o["MaxClockSpeed"]);
+                        if (string.IsNullOrEmpty(cpuName)) cpuName = (o["Name"] ?? "").ToString().Trim();
+                        break;
+                    }
         }
         catch { }
+    }
+
+    void Init()
+    {
+        // The registry has the same name and rated clock as WMI's Win32_Processor. Reading it there keeps WMI's COM client
+        // (and System.Management) out of the process unless the Batteries stat needs them.
+        try
+        {
+            using (var k = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0"))
+                if (k != null)
+                {
+                    cpuName = (k.GetValue("ProcessorNameString") as string ?? "").Trim();
+                    var mhz = k.GetValue("~MHz");
+                    if (mhz is int) maxMhz = (int)mhz;
+                }
+        }
+        catch { }
+        if (string.IsNullOrEmpty(cpuName) || maxMhz <= 0) CpuFromWmi();
         try
         {
             if (LoadNvml() && nvmlInit_v2() == 0 && nvmlDeviceGetHandleByIndex_v2(0, out gpu) == 0)
@@ -3974,7 +4020,7 @@ class StatsBar : Form
 
     void SyncWidget()
     {
-        if (widget != null && (!Cfg.WidgetShow || widget.Layer != Cfg.WidgetLayer)) { widget.Close(); widget.Dispose(); widget = null; }
+        if (widget != null && (!Cfg.WidgetShow || widget.Layer != Cfg.WidgetLayer)) { widget.Close(); widget.Dispose(); widget = null; if (!Cfg.WidgetShow) TrimSoon(1500); }
         if (Cfg.WidgetShow && widget == null) { widget = new WidgetForm(this); widget.Show(); }
     }
 
@@ -3994,7 +4040,7 @@ class StatsBar : Form
     void SyncOverlay()
     {
         bool show = Cfg.OverlayShow || Watch.AutoOverlay;
-        if (overlay != null && !show) { overlay.Close(); overlay.Dispose(); overlay = null; }
+        if (overlay != null && !show) { overlay.Close(); overlay.Dispose(); overlay = null; TrimSoon(1500); }
         if (show && overlay == null) { overlay = new OverlayForm(this); overlay.Show(); }
     }
 
@@ -4931,7 +4977,7 @@ static class StatsShare
                     sec.AddAccessRule(new System.Security.AccessControl.AccessRule<System.IO.MemoryMappedFiles.MemoryMappedFileRights>(
                         new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), rw, System.Security.AccessControl.AccessControlType.Allow));
                 map = System.IO.MemoryMappedFiles.MemoryMappedFile.CreateOrOpen(MapName, Size, System.IO.MemoryMappedFiles.MemoryMappedFileAccess.ReadWrite);
-                // .NET 8 can't create a mapping with an access list, so it's set right after (this process creates it, so it may).
+                // .NET can't create a mapping with an access list, so it's set right after (this process creates it, so it may).
                 try { sec.Apply(map.SafeMemoryMappedFileHandle); } catch (Exception e) { Program.Log(e); }
             }
             var bytes = Encoding.UTF8.GetBytes(Serialize(s, inGame));

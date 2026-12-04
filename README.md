@@ -356,7 +356,7 @@ On PCs with more than one GPU (for example, a desktop card plus the processor's 
 
 ### v5.0.0
 
-- **Now on .NET 8:** Kinetik Stats is one exe with the sensor library built in, so the `lib` folder is gone. It needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0), which Windows offers to get if it's missing. Settings, startup entries and data carry over.
+- **One exe:** Kinetik Stats is one exe with the sensor library built in, so the `lib` folder is gone. It needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0), which Windows offers to get if it's missing. Settings, startup entries and data carry over.
 - **New web dashboard:** a phone-first page for watching your stats while you game ([see above](#dashboard)). Every stat is a tile, in pages you build on the device itself (Game, Network and All to start): add, remove and reorder tiles, set columns per page, rename or add pages and swipe between them. The page has its own theme, graph span, text size, keep-screen-on and full-screen settings, and its layout is saved per device.
 - **Smoother Now playing:** a scrolling title moves at 60 fps, whatever the animation rate.
 
