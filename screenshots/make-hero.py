@@ -33,18 +33,20 @@ for y in range(H):
         px[x, y] = (int(18 + 10 * t + 14 * g), int(17 + 6 * t + 6 * g), int(21 + 14 * t + 4 * g), 255)
 
 # right: the Settings window, then the widget in front of it
-win = Image.open(HERE / "v5.0" / "settings-stats.png").convert("RGBA")
+win = Image.open(HERE / "v6.0" / "settings-Signal-dark-Stats.png").convert("RGBA")
 win = win.crop((8, 0, win.width - 8, win.height - 8))  # PrintWindow's invisible resize border
 win = rounded(win.resize((int(win.width * 0.52), int(win.height * 0.52)), Image.LANCZOS), 10)
 shadowed(bg, win, (700, 60))
-widget = Image.open(HERE / "v3.2" / "widget.png").convert("RGBA")
+widget = Image.open(HERE / "v6.0" / "widget.png").convert("RGBA")
 widget = widget.resize((int(widget.width * 0.56), int(widget.height * 0.56)), Image.LANCZOS)
 shadowed(bg, widget, (W - widget.width - 52, 44), radius=12)
 
 # bottom: the game overlay and the taskbar bar
-for name, y, scale in (("overlay-text.png", 462, 0.74), ("bar-one-line.png", 560, 0.69)):
-    strip = Image.open(HERE / "v3.2" / name).convert("RGBA")
-    strip = rounded(strip.resize((int(strip.width * scale), int(strip.height * scale)), Image.LANCZOS), 8)
+for name, y, width in (("overlay.png", 452, 600), ("bar.png", 528, 340)):
+    strip = Image.open(HERE / "v6.0" / name).convert("RGBA")
+    base = Image.new("RGBA", strip.size, (22, 22, 26, 255)); base.alpha_composite(strip)  # the captures are transparent
+    scale = width / strip.width
+    strip = rounded(base.resize((width, int(strip.height * scale)), Image.LANCZOS), 8)
     shadowed(bg, strip, (64, y), radius=8, blur=14, alpha=120)
 
 d = ImageDraw.Draw(bg)

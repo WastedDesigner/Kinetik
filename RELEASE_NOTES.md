@@ -1,3 +1,21 @@
+# Kinetik Stats v6.0.0
+
+Kinetik Stats 6.0 brings a new look to the whole app, a dashboard that fits your window, and a lot more control over the widget and the overlay.
+
+- **A new look everywhere:** the Signal and Runner themes (the K logo on a brand-colour tile, condensed type, outlined modules) across the control centre, dashboard, desktop widget, game overlay, menus and popups. Earlier themes remain, and a Classic widget look is one switch away.
+- **Dashboard:** the overview scales to fit the whole window, and the Screen time, Crashes and Sensor status cards open full views inside it.
+- **Settings:** search every setting with Ctrl+F, a short first-run tour, a live preview of the game overlay on its page, and text that grows with the window.
+- **Widget:** a two-column layout for more stats on screen, and "Show switched-off stats" on the Arrange, Widget and Overlay pages to list only what's on.
+- **Overlay:** choose the text colour (match theme, white with a drop shadow, or your own) and an optional dark outline, so it never blends into the game.
+- **Tray:** the animated fan is back as a tray icon style.
+- **Faster and lighter:** resizing the window no longer freezes, and memory use is lower.
+- **Fixed:** clipped headings and text at larger text sizes, a crash painting the reorder lists on the Dashboard, Widget and Overlay pages, and misaligned buttons on the Profiles page.
+
+Kinetik Stats 6.0 keeps its own settings, profiles and data folders, separate from Kinetik 5. Nothing is moved over automatically: use **Profiles → Restore** with a `.kinetik` export to bring a setup across.
+
+Download `KinetikStatsBeta.zip`, extract it, and run `KinetikStatsBeta.exe`. It needs the free .NET 10 Desktop Runtime (x64).
+
+
 # Kinetik Stats v5.0.4
 
 Settings now stays tidy on big screens.

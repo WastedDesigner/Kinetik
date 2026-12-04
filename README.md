@@ -17,9 +17,23 @@ Every stat can be switched on or off, reordered, restyled and grouped with divid
 
 > **About this project:** I originally made this for my own personal use and decided to share it in case anyone else finds it useful. If you run into a bug or have an idea for a feature, please [open an issue](../../issues). I'll do my best to look into it and implement what I can.
 
-![Kinetik Stats on the taskbar, one-line layout with dividers](screenshots/v3.2/bar-one-line.png)
+![Kinetik Stats on the taskbar, one-line layout with dividers](screenshots/v6.0/bar.png)
 
-**Latest version: v5.0.0.** [Download it from Releases](../../releases/latest).
+**Latest version: v6.0.0.** [Download it from Releases](../../releases/latest).
+
+### New in 6.0
+
+- **A new look across the whole app:** the Signal and Runner themes, with the K logo on a brand-colour tile, condensed type and outlined modules, in the control centre, the dashboard, the widget, the overlay, menus and popups. Your earlier themes are still there, and the new look scales with the window.
+- **Dashboard:** the overview scales to fit the window, and the Screen time, Crashes and Sensor status cards open full views inside it.
+- **Settings:** search every setting with Ctrl+F, a first-run tour, and a live preview of the game overlay on its page.
+- **Widget:** a two-column layout for more stats on screen, a Classic look, and a switch to list only the stats that are on.
+- **Overlay:** pick the text colour (match theme, white with a drop shadow, or your own) and an optional dark outline, so it never blends into the game.
+- **Tray:** the animated fan is back as a tray icon style.
+
+Version 6.0 keeps its own settings, separate from Kinetik 5 (`HKCU\Software\KinetikStatsBeta`, and `Documents\Kinetik Stats Beta` for data). Nothing is migrated from 5.x; use **Profiles → Restore** with a `.kinetik` export to bring a setup across.
+
+![The control centre in the Signal dark theme](screenshots/v6.0/settings-Signal-dark-Overview.png)
+![The dashboard in the Signal dark theme](screenshots/v6.0/dashboard-data-Signal-dark.png)
 
 ## Contents
 
@@ -87,7 +101,7 @@ And with text labels instead of icons and dot-style dividers:
 
 ## Desktop widget
 
-<img src="screenshots/v3.2/widget.png" alt="The desktop widget in the Mono theme" align="right" width="300">
+<img src="screenshots/v6.0/widget.png" alt="The desktop widget" align="right" width="300">
 
 Alongside the taskbar bar, Kinetik Stats can show a floating panel on your desktop, similar to LibreHardwareMonitor's gadget but more polished. Turn it on from the bar's right-click menu (**Desktop widget**) or in **Settings → Widget**.
 
@@ -107,7 +121,7 @@ The widget costs nothing while it's switched off. Stats are only measured when t
 
 Everything about the widget is set on the **Widget** page in Settings:
 
-![The Widget page in Settings](screenshots/v5.0/settings-widget.png)
+![The Widget page in Settings](screenshots/v6.0/settings-Signal-dark-Widget.png)
 
 ### Quality of life
 
@@ -135,7 +149,7 @@ Everything about the widget is set on the **Widget** page in Settings:
 
 A slim strip that stays on top of your game so you can watch your stats while you play.
 
-![The game overlay with text labels](screenshots/v3.2/overlay-text.png)
+![The game overlay with text labels](screenshots/v6.0/overlay.png)
 
 The same overlay with icons instead of text labels:
 
@@ -156,7 +170,7 @@ Turn it on from the bar's right-click menu (**Game overlay**), in **Settings →
 
 Everything about the overlay is set on the **Overlay** page in Settings:
 
-![The Overlay page in Settings](screenshots/v5.0/settings-overlay.png)
+![The Overlay page in Settings](screenshots/v6.0/settings-Signal-dark-Overlay.png)
 
 ## Dashboard
 
@@ -201,7 +215,7 @@ Two pages in Settings that help answer "what changed?" and "why did that crash?"
 
 The theme is shared by every Kinetik app (the Hub, Calendar, Clock, Dock, Feeds, Focus, Notes and Weather), so picking it once changes them all. Each app's right-click menu also has **App theme**.
 
-![The Theme page in Settings](screenshots/v5.0/settings-theme.png) Widgets keep their own themes, which now include **OLED black** and **Mocha**, plus **Match app theme**, which follows the app theme and accent colour.
+![The Theme page in Settings](screenshots/v6.0/settings-Signal-dark-Theme.png) Widgets keep their own themes, which now include **OLED black** and **Mocha**, plus **Match app theme**, which follows the app theme and accent colour.
 
 ## Notifications
 
@@ -214,13 +228,13 @@ Kinetik Stats can tell you when something needs attention, using Windows' own no
 
 ## Download and use
 
-1. Download `KinetikStats.zip` from the [Releases](../../releases/latest) page and extract it to a folder of your choice. It contains `KinetikStats.exe`. Kinetik Stats needs the free [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0) from Microsoft; Windows offers to get it the first time if it's missing.
-2. Run `KinetikStats.exe`. The bar appears on your taskbar next to the tray icons.
+1. Download `KinetikStatsBeta.zip` from the [Releases](../../releases/latest) page and extract it to a folder of your choice. It contains `KinetikStatsBeta.exe`. Kinetik Stats needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) from Microsoft; Windows offers to get it the first time if it's missing.
+2. Run `KinetikStatsBeta.exe`. The bar appears on your taskbar next to the tray icons.
 3. **Right-click** the bar and choose **Settings…** to customise it, or **Arrange stats…** to go straight to the order and icons.
 
-It's portable, with no installer: one exe, with the LibreHardwareMonitor library that reads CPU temperature and AMD / Intel GPUs built in. (If you turn on Run at startup as administrator, Kinetik Stats copies itself to `C:\Program Files\KinetikStats`, so the elevated startup task runs a copy only admins can change.) Settings are saved in the registry at `HKCU\Software\KinetikStats`.
+It's portable, with no installer: one exe, with the LibreHardwareMonitor library that reads CPU temperature and AMD / Intel GPUs built in. (If you turn on Run at startup as administrator, Kinetik Stats copies itself to `C:\Program Files\KinetikStatsBeta`, so the elevated startup task runs a copy only admins can change.) Settings are saved in the registry at `HKCU\Software\KinetikStatsBeta`.
 
-**Updating:** from v3.0.0 on, use **Settings → About → Check for updates**, which installs the new version for you. Or right-click the bar, choose **Exit**, extract the new zip over your old folder (replacing `KinetikStats.exe`) and run it again. Your settings carry over. The `lib` folder earlier versions needed can be deleted.
+**Updating:** from v3.0.0 on, use **Settings → About → Check for updates**, which installs the new version for you. Or right-click the bar, choose **Exit**, extract the new zip over your old folder (replacing `KinetikStatsBeta.exe`) and run it again. Your 6.0 settings carry over. Settings from Kinetik 5 do not: they stay where they are, and **Profiles → Restore** imports a `.kinetik` export. The `lib` folder earlier versions needed can be deleted.
 
 Windows SmartScreen may warn you because the exe isn't code-signed. Click **More info → Run anyway**.
 
@@ -245,11 +259,11 @@ Windows SmartScreen may warn you because the exe isn't code-signed. Click **More
 ### Screenshots
 
 <table>
-<tr><td width="50%" valign="top"><img src="screenshots/v5.0/settings-stats.png" alt="Stats page"><br><sub><b>Stats</b></sub></td><td width="50%" valign="top"><img src="screenshots/v5.0/settings-arrange.png" alt="Arrange page"><br><sub><b>Arrange</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v5.0/settings-appearance.png" alt="Appearance page"><br><sub><b>Appearance</b></sub></td><td width="50%" valign="top"><img src="screenshots/v5.0/settings-colours.png" alt="Colours page"><br><sub><b>Colours</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v5.0/settings-widget.png" alt="Widget page"><br><sub><b>Widget</b></sub></td><td width="50%" valign="top"><img src="screenshots/v5.0/settings-overlay.png" alt="Overlay page"><br><sub><b>Overlay</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v5.0/settings-dashboard.png" alt="Dashboard page"><br><sub><b>Dashboard</b></sub></td><td width="50%" valign="top"><img src="screenshots/v5.0/settings-general.png" alt="General page"><br><sub><b>General</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="screenshots/v5.0/settings-theme.png" alt="Theme page"><br><sub><b>Theme</b></sub></td><td width="50%" valign="top"><img src="screenshots/v5.0/settings-about.png" alt="About page"><br><sub><b>About</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Stats.png" alt="Stats page"><br><sub><b>Stats</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Arrange.png" alt="Arrange page"><br><sub><b>Arrange</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Appearance.png" alt="Appearance page"><br><sub><b>Appearance</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Colours.png" alt="Colours page"><br><sub><b>Colours</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Widget.png" alt="Widget page"><br><sub><b>Widget</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Overlay.png" alt="Overlay page"><br><sub><b>Overlay</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Dashboard.png" alt="Dashboard page"><br><sub><b>Dashboard</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-General.png" alt="General page"><br><sub><b>General</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-Theme.png" alt="Theme page"><br><sub><b>Theme</b></sub></td><td width="50%" valign="top"><img src="screenshots/v6.0/settings-Signal-dark-About.png" alt="About page"><br><sub><b>About</b></sub></td></tr>
 </table>
 
 ## Tips and shortcuts
@@ -263,7 +277,7 @@ Windows SmartScreen may warn you because the exe isn't code-signed. Click **More
 - **Sliders:** click one first, then use the mouse wheel or ← / → keys for fine adjustments
 - **Text labels instead of icons:** open the icon picker and choose **Text** for a compact, icon-free look
 - **Grouping:** add dividers, then pick a divider style on the Appearance page. **Blank space** gives gaps without lines.
-- **Command line:** `KinetikStats.exe --settings Arrange` opens Settings on a specific page (Stats, Arrange, Appearance, Colours, Widget, Overlay, Dashboard, Screen time, Timeline, Crashes, Theme, General or About; put "Screen time" in quotes)
+- **Command line:** `KinetikStatsBeta.exe --settings Arrange` opens Settings on a specific page (Stats, Arrange, Appearance, Colours, Widget, Overlay, Dashboard, Screen time, Timeline, Crashes, Theme, General or About; put "Screen time" in quotes)
 
 ## CPU temperature
 
@@ -286,7 +300,7 @@ While Base FPS or render latency is shown, games with NVIDIA Reflex measure thei
 ## Requirements
 
 - Windows 10 / 11 (64-bit)
-- The [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0)
+- The [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)
 - An up-to-date graphics driver for GPU stats. NVIDIA cards are read through the driver's `nvml.dll`, and AMD / Intel cards through LibreHardwareMonitor. Neither needs admin rights.
 
 ### Choosing a GPU
@@ -308,9 +322,18 @@ On PCs with more than one GPU (for example, a desktop card plus the processor's 
 
 ## Version history
 
+### v6.0.0
+
+- The Signal and Runner presentation across the control centre, dashboard, widget, overlay, menus and popups, with a Classic widget look.
+- Dashboard overview that scales to fit the window; full Screen time, Crashes and Sensor status views inside it.
+- Settings search (Ctrl+F), first-run tour, live overlay preview, text that scales with the window, keyboard focus outlines and clearer empty states.
+- Two-column widget, "show switched-off stats" on the Arrange, Widget and Overlay pages, overlay text colour and outline.
+- Animated fan tray icon, snappier window resizing and lower memory use.
+- Uses its own settings, profiles and data folders; nothing is migrated from Kinetik 5. Updates now come from this repository's releases.
+
 ### v5.0.0
 
-- **Now on .NET 8:** Kinetik Stats is one exe with the sensor library built in, so the `lib` folder is gone. It needs the free [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0), which Windows offers to get if it's missing. Settings, startup entries and data carry over.
+- **Now on .NET 8:** Kinetik Stats is one exe with the sensor library built in, so the `lib` folder is gone. It needs the free [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0), which Windows offers to get if it's missing. Settings, startup entries and data carry over.
 - **New web dashboard:** a phone-first page for watching your stats while you game ([see above](#dashboard)). Every stat is a tile, in pages you build on the device itself (Game, Network and All to start): add, remove and reorder tiles, set columns per page, rename or add pages and swipe between them. The page has its own theme, graph span, text size, keep-screen-on and full-screen settings, and its layout is saved per device.
 - **Smoother Now playing:** a scrolling title moves at 60 fps, whatever the animation rate.
 
@@ -483,21 +506,11 @@ On PCs with more than one GPU (for example, a desktop card plus the processor's 
 
 ## Building from source
 
-It builds with the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (`global.json` pins it); NuGet fetches LibreHardwareMonitorLib 0.9.6 and its dependencies. Run:
-
-```bat
-build.bat
-```
-
-This produces `KinetikStats.exe`: one exe with the app icon and the sensor library built in. Build files go to `%LOCALAPPDATA%\Kinetik\Build`, outside OneDrive. `build.bat package` also makes `KinetikStats.zip` (the exe and the license) for a release.
+The source for v5.x and earlier is in this repository's history. From v6.0.0 the source is kept in a private repository, and this repository carries the releases, the documentation and the screenshots.
 
 ## Feedback
 
 Found a bug or want a feature? [Open an issue](../../issues) and include your Windows version, CPU/GPU, and a screenshot if possible. Pull requests are welcome too.
-
-## Tests and packaging
-
-`python tests/run-tests.py` runs the regression checks (no window opens). `build.bat package` builds the exe and makes the release zip, checking every file in it against its SHA-256 hash. The shared support code (`SuiteSupport.cs`) is compiled into the exe, so there's no extra DLL.
 
 ## License
 
