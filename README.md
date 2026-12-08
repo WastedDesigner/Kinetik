@@ -7,7 +7,7 @@
 ![License: freeware](https://img.shields.io/badge/license-freeware-lightgrey)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-**Kinetik Stats** is a free, open-source system monitor for the Windows 11 and Windows 10 taskbar, with a game overlay and an FPS counter. It shows live **CPU and GPU temperature, usage, clock speed and power draw**, **RAM**, **network upload and download speed**, **ping**, **disk activity**, and **Bluetooth headphone and controller battery levels**, right next to the system tray.
+**Kinetik Stats** is a free system monitor for the Windows 11 and Windows 10 taskbar, with a game overlay and an FPS counter. It shows live **CPU and GPU temperature, usage, clock speed and power draw**, **RAM**, **network upload and download speed**, **ping**, **disk activity**, and **Bluetooth headphone and controller battery levels**, right next to the system tray.
 
 Kinetik Stats is one of the **Kinetik** apps, alongside Kinetik Hub, Calendar, Clock, Dock, Feeds, Focus, Notes and Weather. Up to v3.2 it was called just Kinetik. Updating moves everything to the new name by itself: the exe becomes `KinetikStats.exe`, settings move to `HKCU\Software\KinetikStats`, and run at startup, profiles, screen time, the timeline and the `Documents\Kinetik Stats` folder come along. The first time it runs as administrator it also replaces the old `Kinetik` startup task.
 
@@ -19,7 +19,7 @@ Every stat can be switched on or off, reordered, restyled and grouped with divid
 
 ![Kinetik Stats on the taskbar, one-line layout with dividers](screenshots/v6.1/bar.png)
 
-**Latest version: v6.1.0.** [Download it from Releases](../../releases/latest).
+**Latest version: v6.2.2.** [Download it from Releases](../../releases/latest).
 
 ### New in 6.1
 
@@ -131,6 +131,8 @@ Alongside the taskbar bar, Kinetik Stats can show a floating panel on your deskt
 The widget costs nothing while it's switched off. Stats are only measured when the bar or the widget shows them.
 
 <br clear="right">
+
+![Three widget layouts side by side: Compact Stack, Mini Dashboard and Two-column](screenshots/v6.1/widget-layouts.png)
 
 The layouts, side by side: Mini Dashboard and Two-column Monitor, and Now playing.
 
