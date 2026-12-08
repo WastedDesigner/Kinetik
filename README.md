@@ -47,6 +47,8 @@ Version 6.1 uses the main `KinetikStats.exe` identity, `HKCU\Software\KinetikSta
 ![The control centre in the Signal dark theme](screenshots/v6.1/settings-Signal-dark-Overview.png)
 ![The dashboard in the Signal dark theme](screenshots/v6.1/dashboard.png)
 
+![Kinetik Stats at a glance: the dashboard, taskbar bar and game overlay, with the main features](screenshots/v6.1/overview.png)
+
 ## Contents
 
 - [Features](#features)
@@ -131,6 +133,8 @@ Alongside the taskbar bar, Kinetik Stats can show a floating panel on your deskt
 The widget costs nothing while it's switched off. Stats are only measured when the bar or the widget shows them.
 
 <br clear="right">
+
+![Three widget layouts side by side: Compact Stack, Mini Dashboard and Two-column](screenshots/v6.1/widget-layouts.png)
 
 The layouts, side by side: Mini Dashboard and Two-column Monitor, and Now playing.
 
