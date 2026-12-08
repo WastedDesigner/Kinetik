@@ -47,8 +47,6 @@ Version 6.1 uses the main `KinetikStats.exe` identity, `HKCU\Software\KinetikSta
 ![The control centre in the Signal dark theme](screenshots/v6.1/settings-Signal-dark-Overview.png)
 ![The dashboard in the Signal dark theme](screenshots/v6.1/dashboard.png)
 
-![Kinetik Stats at a glance: the dashboard, taskbar bar and game overlay, with the main features](screenshots/v6.1/overview.png)
-
 ## Contents
 
 - [Features](#features)
